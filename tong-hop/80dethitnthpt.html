@@ -16,18 +16,9 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 "Segoe UI",R
 .dau h1{margin:0;font-size:clamp(1.35em,3.4vw,2em);letter-spacing:.01em;line-height:1.25}
 .dau .phu{margin:.35em 0 0;font-size:1.05em;opacity:.95}
 .dau .ghi{margin:.5em 0 0;font-size:.95em;opacity:.88;white-space:pre-line}
-.dau .luot{display:inline-flex;align-items:center;gap:6px;margin:.5em 0 .1em;padding:3px 10px;font-size:.88em;font-weight:600;
-  border:1px solid currentColor;border-radius:2pt;opacity:.85}
-.dau .luot[hidden]{display:none}
+
 .dau p:empty,.dau h1:empty{display:none}
-.cong-cu{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;margin-bottom:6px}
-.tim{flex:1 1 260px;max-width:440px;font:inherit;padding:9px 14px;border:1px solid var(--vien);border-radius:999px;background:#fff;
-  outline:none}
-.tim:focus{border-color:var(--m-dam);box-shadow:0 0 0 3px var(--m-vien)}
-.dem{color:var(--nhat);font-size:.92em}
-.chu-giai{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88em;color:var(--nhat)}
-.chu-giai i{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:-.05em}
-.ds{padding-bottom:10px}
+.ds{padding-top:12px;padding-bottom:10px}
 .nhom{margin:22px 0 6px;font-size:1.12em;color:var(--m-dam);border-bottom:2px solid var(--m-vien);
   padding-bottom:4px}
 .bai{display:grid;grid-template-columns:2.4em minmax(9em,1fr) auto;align-items:center;gap:8px 12px;background:#fff;
@@ -51,10 +42,13 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 "Segoe UI",R
 .kieu-the.khong-stt .bai{grid-template-columns:1fr}
 .kieu-the .nut{grid-column:1/-1;grid-template-columns:1fr 1fr}
 .kieu-the .trong{display:none}
-.khong-thay{color:var(--nhat);text-align:center;padding:24px 0}
 .chan{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;color:var(--nhat);font-size:.88em;padding-top:14px;
   padding-bottom:28px;border-top:1px solid var(--vien);margin-top:18px}
 .chan span:empty{display:none}
+.chan .phai{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-left:auto}
+.chan .luot{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:1px solid var(--m-vien);border-radius:2pt;
+  background:var(--m-nhat);color:var(--m-dam);font-weight:600}
+.chan .luot[hidden]{display:none}
 @media (max-width:760px){
   .bai{grid-template-columns:2.2em 1fr}
   .khong-stt .bai{grid-template-columns:1fr}
@@ -63,7 +57,7 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 "Segoe UI",R
   .n{padding:9px 10px}
 }
 @media print{
-  body{background:#fff}.dau{background:none;color:#000;box-shadow:none}.cong-cu,.chu-giai{display:none}
+  body{background:#fff}.dau{background:none;color:#000;box-shadow:none}.chan .luot{display:none}
   .bai{break-inside:avoid;box-shadow:none}.n{border:1px solid var(--c);color:var(--c);background:#fff}
 }</style>
 </head>
@@ -75,13 +69,12 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 "Segoe UI",R
  "v": 1,
  "tieu_de": "80 đề ôn TN THPT năm 2027",
  "phu_de": "Zalo: https://zalo.me/g/eqrlde290",
- "ghi_chu": "Ôn bài và luyện thi trên thiết bị di động - Mã TeX liên hệ 0947 306 694",
+ "ghi_chu": "Ôn bài và luyện thi trên thiết bị di động - Mã LaTeX liên hệ 0947 306 694",
  "chan_trang": "Liên hệ 0947306694",
  "cap_nhat": "2026-12-21",
  "mau": "#85ced1",
  "kieu": "danh-sach",
  "stt": true,
- "tim_kiem": true,
  "tab_moi": true,
  "dem_luot": true,
  "nut": [
@@ -109,7 +102,7 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 "Segoe UI",R
   {
    "k": "trinh-chieu",
    "nhan": "Trình chiếu",
-   "bt": "🎬",
+   "bt": "🖥️",
    "mau": "#8D3567",
    "hien": true
   },
@@ -962,48 +955,15 @@ TTH.veBai = function(m, i, stt, dsNut){
     el('div', {'class': 'ten', text: m.ten || ''}), nut);
 };
 TTH.veNhom = function(m, i){ return el('h2', {'class': 'nhom', 'data-i': i, text: m.nhom || ''}); };
-function loc(q){
-  var t = boDau(q).trim(), dem = 0, nhom = null, coTrongNhom = false;
-  var ds = document.querySelectorAll('#ds > .bai, #ds > .nhom, #ds > .nhom-dong');
-  function dongNhom(){ if (nhom) nhom.hidden = !!t && !coTrongNhom; }
-  for (var i = 0; i < ds.length; i++) {
-    var e = ds[i];
-    if (!e.classList.contains('bai')) { dongNhom(); nhom = e; coTrongNhom = false; continue; }
-    var ten = e.querySelector('.ten'), hien = !t || boDau(ten ? ten.textContent : '').indexOf(t) >= 0;
-    e.hidden = !hien;
-    if (hien) { dem++; coTrongNhom = true; }
-  }
-  dongNhom();
-  var kt = $('.khong-thay'); if (kt) kt.hidden = dem > 0 || !document.querySelector('#ds > .bai');
-  demBai(t ? dem : null);
-}
-function demBai(loc){
-  var o = $('.dem'); if (!o) return;
-  var tong = (TTH.D.muc || []).filter(function(m){ return m.nhom === undefined; }).length;
-  o.textContent = loc === null || loc === undefined ? tong + ' bài' : 'Tìm thấy ' + loc + ' / ' + tong + ' bài';
-}
 TTH.ve = function(){
-  var D = TTH.D, app = $('#app'), dsNut = TTH.nutHien(), stt = 0, tim = $('.tim'), q = tim ? tim.value : '';
+  var D = TTH.D, app = $('#app'), dsNut = TTH.nutHien(), stt = 0;
   TTH.apMau(D.mau);
   document.title = D.tieu_de || 'Trang tổng hợp';
   app.innerHTML = '';
   app.append(el('header', {'class': 'dau'}, el('div', {'class': 'khung'},
     el('h1', {'data-f': 'tieu_de', 'data-goi-y': 'Tiêu đề trang', text: D.tieu_de || ''}),
-    el('p', {'class': 'luot', hidden: true, 'aria-live': 'polite'}),
     el('p', {'class': 'phu', 'data-f': 'phu_de', 'data-goi-y': 'Dòng phụ (vd: Môn Toán - GV ...)', text: D.phu_de || ''}),
     el('p', {'class': 'ghi', 'data-f': 'ghi_chu', 'data-goi-y': 'Ghi chú cho học sinh', text: D.ghi_chu || ''}))));
-  var cc = el('div', {'class': 'cong-cu khung'});
-  if (D.tim_kiem !== false) {
-    var o = el('input', {type: 'search', 'class': 'tim', placeholder: 'Tìm bài…', 'aria-label': 'Tìm bài'});
-    o.value = q;
-    o.addEventListener('input', function(){ loc(o.value); });
-    cc.append(o);
-  }
-  cc.append(el('span', {'class': 'dem'}));
-  var cg = el('div', {'class': 'chu-giai'});
-  dsNut.forEach(function(n){ cg.append(el('span', {style: '--c:' + (n.mau || '#555')}, el('i'), (n.bt ? n.bt + ' ' : '') + (n.nhan || n.k))); });
-  if (dsNut.length) cc.append(cg);
-  app.append(cc);
   var ds = el('main', {id: 'ds', 'class': 'khung ds ' + (D.kieu === 'the' ? 'kieu-the' : 'kieu-danh-sach') +
     (D.stt === false ? ' khong-stt' : ''), style: '--k:' + Math.max(1, dsNut.length)});
   (D.muc || []).forEach(function(m, i){
@@ -1012,11 +972,10 @@ TTH.ve = function(){
     ds.append(TTH.veBai(m, i, stt, dsNut));
   });
   app.append(ds);
-  app.append(el('p', {'class': 'khong-thay khung', hidden: true, text: 'Không tìm thấy bài phù hợp.'}));
   app.append(el('footer', {'class': 'chan khung'},
     el('span', {'data-f': 'chan_trang', 'data-goi-y': 'Chân trang', text: D.chan_trang || ''}),
-    el('span', {'class': 'ngay', text: D.cap_nhat ? 'Cập nhật: ' + ngayVN(D.cap_nhat) : ''})));
-  if (q) loc(q); else demBai(null);
+    el('span', {'class': 'phai'}, el('span', {'class': 'luot', hidden: true, 'aria-live': 'polite'}),
+      el('span', {'class': 'ngay', text: D.cap_nhat ? 'Cập nhật: ' + ngayVN(D.cap_nhat) : ''}))));
   TTH.demLuot();
   if (TTH.sauVe) TTH.sauVe();
 };
